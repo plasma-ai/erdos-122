@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos122.width_classification", "Erdos122.omega_not_clustering", "Erdos122.big_omega_not_clustering", "Erdos122.totient_not_clustering", "Erdos122.sigma_not_clustering", "Erdos122.tau_not_clustering", "Erdos122.exists_clustering_below", "Erdos122.monotone_not_clustering"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

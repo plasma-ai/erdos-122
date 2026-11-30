@@ -1,0 +1,14 @@
+PrimeNumberTheoremAnd/Erdos970/Auxiliary.lean
+PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean
+PrimeNumberTheoremAnd/Erdos970/Fourier.lean
+PrimeNumberTheoremAnd/Erdos970/Mathlib/Algebra/Notation/Support.lean
+PrimeNumberTheoremAnd/Erdos970/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
+PrimeNumberTheoremAnd/Erdos970/MediumPNT.lean
+PrimeNumberTheoremAnd/Erdos970/MellinCalculus.lean
+PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean
+PrimeNumberTheoremAnd/Erdos970/Rectangle.lean
+PrimeNumberTheoremAnd/Erdos970/ResidueCalcOnRectangles.lean
+PrimeNumberTheoremAnd/Erdos970/SmoothExistence.lean
+PrimeNumberTheoremAnd/Erdos970/Sobolev.lean
+PrimeNumberTheoremAnd/Erdos970/ZetaBounds.lean
+PrimeNumberTheoremAnd/Erdos970/ZetaConj.lean

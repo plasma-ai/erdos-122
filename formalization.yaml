@@ -1,0 +1,488 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 122: a density criterion for growing interval widths"
+  description: >-
+    A Lean proof of a density criterion for the growing-width version of
+    Erdős Problem 122 as posed on erdosproblems.ai, Plasma AI's wiki, which
+    requires the width F to tend to infinity. A nonnegative real-valued
+    function f on the positive integers clusters if every such width with
+    F(n)/f(n) → 0 on a set of natural density one has unbounded normalized
+    counts of n with x < n + f(n) < x + F(x) at arbitrarily large x. The
+    theorem shows that f clusters exactly when, for each integer C ≥ 2,
+    there are positive integers L and m such that the integer starts u at
+    which every integer width w with L ≤ w ≤ f(u)/m gives more than Cw such
+    n have positive upper natural density. The prime factor counts ω and Ω,
+    Euler's totient φ, the divisor sum σ₁ and the divisor count τ fail to
+    cluster. Clustering functions can grow arbitrarily slowly, and
+    nondecreasing divergent positive integer-valued functions fail to
+    cluster. The criterion is new to our knowledge. The catalog's wording
+    without F(x) → ∞ is not addressed.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37"]
+
+sources:
+  - title: "Erdős Problem #122"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/122"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-25. Bloom's catalog entry supplies the problem number
+      and statement. It recorded no formalized statement.
+  - title: "Erdős Problem #122 revision history"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/history/122"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Records the correction to F(n)/f(n) on 2026-04-01.
+  - title: "Erdős Problem #122 proof claims"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/forum/thread/122/proof-claims"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      The catalog's proof-claims tab had no submissions on 2026-11-25.
+  - title: "Comment of 2026-03-27 in the discussion thread of Erdős Problem #122"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/forum/thread/122#post-5061"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Explains why the catalog uses the ratio F(n)/f(n) rather than its
+      inverse, and notes that Problems in number theory (1997) has the width
+      tend to infinity, there faster than the normal order of f, a direction
+      the catalog's corrected ratio reverses. It also notes that the results
+      Erdős reports do not appear in the 1997 paper of Erdős, Pomerance and
+      Sárközy.
+  - title: "Comment of 2026-07-24 in the discussion thread of Erdős Problem #122"
+    id: "https://www.erdosproblems.com/forum/thread/122#post-8063"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Observes that the catalog's statement, read literally with integer
+      starts x, fails for every positive-integer-valued f, because the width
+      F(x) = 1/x avoids every integer.
+  - title: "Problems in number theory"
+    authors: ["P. Erdős"]
+    id: "New Zealand J. Math. 26 (1997), 155–160"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Erdős reports joint work with Carl Pomerance and András Sárközy on
+      unbounded exact fibers of n + τ(n) and n + ω(n), and on the existence of
+      intervals whose widths grow faster than the stated normal-order scale
+      and whose normalized hit counts tend to infinity. The passage on
+      pp. 155–156 uses a separate symbol for the interval width and leaves
+      the normal-order formula unclear. The published series proves infinitely
+      many pair collisions for τ and unbounded exact fibers for ω. We found
+      no proof of either reported τ assertion in that series. The Lean result
+      gives one diverging width with F(u)/τ(u) → 0 on a set of natural density
+      one and bounded normalized counts, compatible with the existence of
+      the intervals Erdős describes.
+  - title: "Some of my favourite unsolved problems"
+    authors: ["P. Erdős"]
+    id: "Math. Japon. 46 (1997), 527–537"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Item 2 on p. 533 gives another account of the reported results for
+      τ and ω and the expectation of failure for φ and σ.
+  - title: "Some unconventional problems in number theory"
+    authors: ["P. Erdős"]
+    id: "https://www.renyi.hu/~p_erdos/1979-23.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Studies barriers and asks about exact multiplicity densities of
+      shifted values, including the ω, τ, φ and σ shifts (1979, pp. 71, 80).
+  - title: "On locally repeated values of certain arithmetic functions, I"
+    authors: ["P. Erdős", "A. Sárközy", "C. Pomerance"]
+    id: "https://math.dartmouth.edu/~carlp/PDF/49.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 1 and its corollary give infinitely many exact shifted
+      collisions, including for ω, Ω and τ. The discussion on p. 322
+      observes their absence for monotone integer shifts (December 1985).
+  - title: "On locally repeated values of certain arithmetic functions, III"
+    authors: ["P. Erdős", "C. Pomerance", "A. Sárközy"]
+    id: "https://combinatorica.hu/~p_erdos/1987-15.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 3.2 and its remark give the normal order and a density bound
+      for deviations of #{m ≤ t : m + ω(m) > t} (September 1987). This is
+      a boundary count for the cumulative shifted count. Taking differences
+      of those counts and enlarging exceptional widths gives a route to ω
+      non-clustering.
+  - title: "On locally repeated values of certain arithmetic functions, IV"
+    authors: ["P. Erdős", "C. Pomerance", "A. Sárközy"]
+    id: "https://math.dartmouth.edu/~carlp/PDF/paper112.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Theorem 1 gives a quantitative lower bound on exact shifted ω
+      multiplicities. Its proof sends a positive fraction of an input
+      block into one short interval (1997, pp. 235–236). Lemma 1 and
+      the completely additive remark on p. 230 give an Ω variance
+      estimate at modulus one. The Lean development proves its own variance
+      bounds.
+  - title: "On a Theorem of Hardy and Ramanujan"
+    authors: ["Pál Turán"]
+    id: "https://academic.oup.com/jlms/article-abstract/s1-9/4/274/891014"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      A second-moment precedent for the normal order of the number of
+      distinct prime factors (October 1934).
+  - title: "Über die asymptotische Verteilung reeller Zahlen mod 1"
+    authors: ["Isac Schoenberg"]
+    id: "https://link.springer.com/article/10.1007/BF01181156"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Establishes the continuous distribution law of φ(n)/n
+      (December 1928), as credited by Erdős (1974).
+  - title: "On the distribution of numbers of the form σ(n)/n and on some related questions"
+    authors: ["P. Erdős"]
+    id: "https://www.renyi.hu/~p_erdos/1974-19.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Credits Schoenberg (1928) for the continuous law of φ(n)/n and
+      Davenport, Behrend and Chowla (1933–34) for the corresponding law of
+      σ(n)/n. Gives further results on the latter distribution (1974).
+  - title: "A density which counts multiplicity"
+    authors: ["Robert E. Dressler"]
+    id: "https://msp.org/pjm/1970/34-2/pjm-v34-n2-p09-p.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Section 1 gives an elementary asymptotic for the unshifted totient
+      count using finite prime products and residue classes, and records
+      Erdős's linear asymptotics for unshifted φ and σ (June 1970).
+  - title: "More on the density zero ideal"
+    authors: ["Dilip Raghavan"]
+    id: "https://arxiv.org/abs/1712.03308"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The preprint of 2017-12-08 states the standard fact that a countable
+      family of asymptotic-density-zero sets has a common density-zero
+      superset modulo finite differences.
+  - title: "Erdős #122: does n+f(n) pile up on the same values, for (almost) every slow-growing f?"
+    authors: ["Patrick White"]
+    contributors:
+      - name: "Claude"
+        role: "AI assistance credited in the report"
+    id: "https://erdosproblemaday.com/day/122-repeated-values-arithmetic-functions"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      The working report dated 2026-07-25 claims unbounded exact fibers of
+      n + τ(n), with a quantitative estimate conditional on an unverified
+      progression estimate. The growing-width case stays open in the report.
+  - title: "Problem 122, modified statement"
+    authors: ["Plasma AI"]
+    id: "https://erdosproblems.ai/wiki/problems/arithmetic_functions/E0122"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      Plasma AI's public wiki page for the problem. It gives the modified
+      statement, which adds F(x) → ∞.
+  - title: "A counterexample for omega under density-one width smallness"
+    authors: ["Plasma AI"]
+    id: "https://erdosproblems.ai/wiki/problems/arithmetic_functions/E0122/claims/2026_10_19_plasma_ai"
+    type: "web discussion"
+    relationship: "other"
+    note: >-
+      Plasma AI's public proof of 2026-10-19 is the antecedent of
+      omega_not_clustering, which formalizes its dyadic exceptional-width
+      construction and eventual bound of seven. The Lean development
+      proves the variance bound by counting multiples of primes and of
+      products of distinct primes.
+  - title: "A density criterion for growing interval widths (blueprint)"
+    authors: ["Plasma AI"]
+    id: "https://github.com/plasma-ai/erdos-122/blob/main/blueprint/proof.md"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The prose proofs accompanying this repository, in blueprint/. Not
+      refereed. They give the fixed-parameter criterion, the slow-growth
+      construction and the ω, Ω, φ, σ₁ and τ applications, following the
+      Lean development module by module.
+  - title: "An averaged form of Chowla's conjecture"
+    authors: ["Kaisa Matomäki", "Maksym Radziwiłł", "Terence Tao"]
+    id: "https://arxiv.org/abs/1503.05121v3"
+    type: "paper"
+    location: "Corrected version, Theorem 1.7 and equation (1.12)"
+    relationship: "background"
+    note: >-
+      Published in Algebra & Number Theory 9 (2015), 2167–2196,
+      doi:10.2140/ant.2015.9.2167. The divisor window proof uses the short
+      exponential-sum estimate at frequency zero, through OpenAI's
+      formalization in vendor/OAI, and transfers a weak form of the
+      Liouville-distance bound to the phase exp(iθω(n)) by powering the
+      twisted phase at primes.
+  - title: "Théorème d’Erdős-Kac dans presque tous les petits intervalles"
+    authors: ["Élie Goudout"]
+    id: "https://arxiv.org/abs/1603.05809v2"
+    type: "paper"
+    location: "Proposition 3, equation (9)"
+    relationship: "background"
+    note: >-
+      The integrated short-interval phase comparison gives an alternative
+      route to the divisor window estimate described in the blueprint.
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean"
+    relationship: "adapts"
+    note: >-
+      OpenAI's Lean formalization of the MRT short exponential-sum estimates,
+      licensed under Apache-2.0. The 792 OAI modules in the import closure of
+      MRTInputsTheorem are vendored under vendor/OAI from this revision and
+      ported to Lean v4.35.0-rc4. Six modules import the analytic proofs
+      in Erdos122/Analytic. The dependency README gives the inventory and
+      records the edits.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0"
+    relationship: "adapts"
+    note: >-
+      PrimeNumberTheoremAnd, licensed under Apache-2.0, vendored under
+      vendor/PrimeNumberTheoremAnd. Thirteen modules come from OpenAI's
+      compatibility patch for this upstream revision, published with
+      openai/math at 3344da59991ed94f9ba711217b29c1d760badfa6. The
+      fourteenth, MediumPNT, is ported from
+      PrimeNumberTheoremAnd/MediumPNT.lean at the same upstream revision to
+      PrimeNumberTheoremAnd/Erdos970/MediumPNT.lean and supplies the
+      conditional contour theorem GenStrengthPNT. All fourteen are ported to
+      Lean v4.35.0-rc4. The dependency README gives the inventory and
+      records the edits.
+  - id: "https://github.com/math-inc/strongpnt/tree/2f5835c322314f55f1026ec2f139d704b7c45c69"
+    relationship: "other"
+    note: >-
+      OpenAI's MRT formalization imports StrongPNT at this revision.
+      StrongPNT has no license. Erdos122/Analytic replaces that import with
+      independently written proofs that keep the names and statements of the
+      StrongPNT declarations that OpenAI's code uses. A classical zero-free
+      region and a log-derivative bound in a narrower strip supply the
+      hypotheses of GenStrengthPNT, whose error term gives the Chebyshev sum
+      estimate that the OpenAI port uses.
+  - id: "https://github.com/rjwalters/lean-genius/pull/1122"
+    relationship: "independent"
+    note: >-
+      Robb Walters's statement, merged on 2026-01-26, uses the earlier inverse
+      ratio, natural-number widths at integer starts, and a right-closed
+      counting interval. The τ and ω cases are custom axioms.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/6654"
+    relationship: "independent"
+    note: >-
+      AItoBit's 2026-09-28 pull request proposes growing widths and one
+      natural-density-one set. It is the earliest public statement of these
+      conditions for the problem that we know of. It uses natural-valued f and
+      real widths at integer starts. As of 2026-11-25 it remains open,
+      with proof holes for the classification and the arithmetic variants.
+
+status:
+  scope: >-
+    Comparator checks eight theorems, with no hypotheses beyond their
+    statements: the density criterion for nonnegative real-valued functions
+    (width_classification); non-clustering for the prime factor counts ω and
+    Ω, Euler's totient φ, the divisor sum σ₁ and the divisor count τ; the
+    slow-growth clustering construction (exists_clustering_below); and
+    non-clustering for nondecreasing divergent positive integer-valued
+    functions (monotone_not_clustering). They do not address the catalog's
+    wording without F(x) → ∞, widths required to be monotone, or the
+    existence of the intervals that Erdős reported for τ and ω.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex contributed to the research
+        that found the criterion and the non-clustering proofs, under human
+        direction, alongside Claude Opus 5.5 and Claude Fable 5.2 in Claude
+        Code.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Research with shell access."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code contributed to
+        the same research under human direction, alongside GPT-6.2 Sol and
+        GPT-6.2 Astra in Codex.
+    - method: "agent"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "Lean 4.35.0-rc4, Mathlib, Lake, and Comparator."
+      prompting_notes: >-
+        Asked to formalize the criterion and check the Lean statement.
+        GPT-6.2 Sol and GPT-6.2 Astra in Codex produced the challenge
+        statements, the proof development and the blueprint under human
+        direction. This covers the criterion, the two prime factor
+        counterexamples and their variance bounds, the growth constructions,
+        the hit cutoff for nonnegative shifts, and the periodic approximation
+        argument with its applications to the totient and divisor sum.
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.35.0-rc4, Mathlib, and Lake."
+      prompting_notes: >-
+        Claude Opus 5.5 and Claude Fable 5.2 in Claude Code arranged the
+        definitions and final theorems in Erdos122/Statement.lean and
+        Erdos122/FinalAssembly.lean without changing the arguments, wrote the
+        documentation and metadata, and revised the blueprint, under human
+        direction.
+  notes: >-
+    GPT-6.2 Sol and GPT-6.2 Astra in Codex and Claude Opus 5.5 and Claude
+    Fable 5.2 in Claude Code found the criterion and its proofs for Plasma
+    AI. The same models produced the Lean formalization under human
+    direction, including the divisor-count proof in Erdos122/Tau, the
+    analytic proofs in Erdos122/Analytic and the ports of the vendored
+    libraries; which of them wrote each of these three parts was not
+    recorded. The vendored OAI library was produced by an internal OpenAI
+    model, as recorded upstream.
+
+fidelity:
+  divergences: >-
+    No known divergence beyond the following. As a thread comment of
+    2026-07-24 observes, the catalog's statement, read literally with integer
+    starts x, fails for every positive-integer-valued f, because the width
+    1/x avoids every integer; the theorem uses the modified statement on
+    Plasma AI's wiki, which adds F(x) → ∞ following Erdős's 1997 account.
+    AItoBit's Formal Conjectures pull request of 2026-09-28 proposed these
+    conditions in public before the wiki's first public version of
+    2026-10-08. "Almost all n" means outside one set of natural density
+    zero that serves every accuracy in the limit F(n)/f(n) → 0, and density
+    zero is measured by counts in the initial segments [0, n). "Infinitely
+    many x such that the ratio tends to infinity" is read as unbounded
+    normalized counts on every tail of real starts, which is equivalent to a
+    sequence of starts tending to infinity along which the ratio tends to
+    infinity; the bound C ranges over the natural numbers. f is real-valued,
+    starts and widths are real, and a width is constrained only at positive
+    starts. Indices start at one, so f 0 has no effect, and each index counts
+    once even when several indices have the same shifted value. hits searches
+    only the indices up to ⌈x + h⌉₊, which contain every hit when f is
+    nonnegative. The published equivalence assumes nonnegativity at positive
+    integers. For the truncated Lean hit count itself, the assembly proves
+    the equivalence for every real-valued f.
+    The smallness condition uses eventual inequalities m F(u) ≤ f(u) off the
+    exceptional set, so the ratio is taken on a tail where f is positive.
+    Thus f = 0 has no admissible width here and clusters vacuously. Formal
+    Conjectures PR #6654 proves failure for f = 0 by using Lean's F(n)/0 = 0.
+    The condition constrains an admissible width only at integer starts off
+    the exceptional set, so the width may be arbitrarily large on that set
+    and need not be monotone. The widths constructed for ω and Ω, and the
+    construction from a failing criterion behind the results for φ, σ₁ and
+    τ, are of at least the order of the start at exceptional starts. The
+    results do not address widths required to be monotone.
+    The 1997 report for ω and τ describes the existence of favorable
+    intervals with widths above the stated normal-order scale. For φ, σ₁,
+    and τ the Lean functions are the real casts of Mathlib's Nat.totient,
+    ArithmeticFunction.sigma 1, and n.divisors.card, respectively. All three
+    are positive on all positive indices.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the eight statements in Challenge.lean
+    against the problem and confirmed that they formalize the claimed
+    result. The mathematical arguments are given in blueprint/proof.md. The
+    full development, including the vendored libraries, builds on Lean
+    v4.35.0-rc4. Its only sorry warnings are the eight deliberate ones in
+    Challenge.lean. The eight theorems in Solution depend only on propext,
+    Classical.choice and Quot.sound. Comparator, from the toolchain's lake
+    comparator, accepts all eight theorems against Challenge.lean in its
+    paranoid mode, with Lean's default and paranoid kernels, lean4lean,
+    NanoDa, con-leche and con-ron. It exported the declarations from the
+    built modules on macOS with its sandbox disabled. Plasma AI has reviewed
+    the proof internally. No independent review of the formalization has
+    been recorded.
+
+alignment:
+  namespace: "Erdos122"
+  statements:
+    - source: "A density criterion for growing interval widths (blueprint)"
+      lean: "Erdos122.width_classification"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For f : ℕ → ℝ nonnegative at the positive integers, Clustering f, that
+        every admissible width has unbounded normalized counts on every tail,
+        is equivalent to Criterion f, the fixed-parameter density criterion.
+    - source: "A counterexample for omega under density-one width smallness"
+      lean: "Erdos122.omega_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The witness is a positive width tending to infinity at real starts.
+        Its ratio to ω tends to zero along a single set of natural density
+        one, and its normalized counts are at most seven on a real tail
+        (omega_admissible_bounded).
+    - source: "Slowly growing clustering functions (blueprint)"
+      lean: "Erdos122.exists_clustering_below"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Every nondecreasing real-valued bound B tending to infinity eventually
+        dominates a positive integer-valued clustering function tending to
+        infinity.
+    - source: "Nondecreasing integer-valued shifts (blueprint)"
+      lean: "Erdos122.monotone_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Nondecreasing, divergent positive integer-valued shifts give an
+        injective shifted map and a width with bounded normalized counts.
+    - source: "Prime factors with multiplicity (blueprint)"
+      lean: "Erdos122.big_omega_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The variance bound for ArithmeticFunction.cardFactors allows the
+        dyadic exceptional-width proof to apply to the multiplicity count Ω.
+    - source: "Problem 122, modified statement"
+      lean: "Erdos122.totient_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Gives a negative answer for Euler's totient with the modified
+        growing-width and natural-density-one conventions. The function is
+        the real cast of Nat.totient. The witness has bounded normalized
+        counts on a real tail.
+    - source: "Problem 122, modified statement"
+      lean: "Erdos122.sigma_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Gives a negative answer for the sum of positive divisors with the
+        modified growing-width and natural-density-one conventions. The
+        function is the real cast of ArithmeticFunction.sigma 1. The witness
+        has bounded normalized counts on a real tail.
+    - source: "Problem 122, modified statement"
+      lean: "Erdos122.tau_not_clustering"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The dyadic divisor window estimate rules out the density criterion
+        for the real cast of n.divisors.card. This gives a diverging width
+        with density-one smallness and bounded normalized counts on a real tail.
+
+acknowledgements: "Mathlib, openai/math, PrimeNumberTheoremAnd, and the authors of the cited mathematical sources."
