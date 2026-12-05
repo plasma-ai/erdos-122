@@ -46,7 +46,7 @@ theorem mrt_character_harmonic_tendsto (χ : DirichletCharacter ℂ q) (hχ : χ
   have hsum (N : ℕ) : (∑ n ∈ Icc 0 N, c n) = ∑ n ∈ Icc 1 N, χ (n : ZMod q) :=
     mrt_character_Icc_zero_eq χ hχ N
   have hdiff (t : ℝ) (ht : t ∈ Set.Ici (1 : ℝ)) : DifferentiableAt ℝ f t :=
-    differentiableAt_id.ofReal_cpow_const (zero_lt_one.trans_le ht).ne' (by norm_num)
+    differentiableAt_id.ofReal_cpow_const (-1) (zero_lt_one.trans_le ht).ne'
   have hint : LocallyIntegrableOn (deriv f) (Set.Ici (1 : ℝ)) :=
     (Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi
       (integrableOn_Ioi_deriv_ofReal_cpow zero_lt_one (by norm_num : (-1 : ℂ).re < 0))).locallyIntegrableOn
@@ -85,7 +85,7 @@ theorem mrt_character_harmonic_tendsto (χ : DirichletCharacter ℂ q) (hχ : χ
     change -(deriv f t * ∑ n ∈ Icc 0 ⌊t⌋₊, c n) = mrtCharacterAbelKernel χ 1 t
     rw [show deriv f t = (-1 : ℂ) * (t : ℂ) ^ (-2 : ℂ) by
       have hh := Complex.deriv_ofReal_cpow_const
-        (zero_lt_one.trans ht).ne' (by norm_num : (-1 : ℂ) ≠ 0)
+        (-1 : ℂ) (zero_lt_one.trans ht).ne'
       norm_num only at hh
       exact hh, hsum]
     simp only [mrtCharacterAbelKernel, mrtCharacterSummatory]

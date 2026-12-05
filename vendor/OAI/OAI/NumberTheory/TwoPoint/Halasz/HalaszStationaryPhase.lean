@@ -47,7 +47,7 @@ lemma halasz_log_stationary_center (u v a b : ℝ) (hu : 0 ≤ u)
       have hh := halasz_log_slope_drop u v b a x hu ha hax.le hx.2
       linarith
   have hc : ContinuousOn (halaszLogSlope u v) (Set.Icc a b) :=
-    (continuousOn_const.div continuousOn_id (fun x hx => (ha.trans_le hx.1).ne')).sub
+    (continuousOn_const.div continuousOn_id (fun x (hx : x ∈ Set.Icc a b) => (ha.trans_le hx.1).ne')).sub
       continuousOn_const
   obtain ⟨c, hc, he⟩ := intermediate_value_Icc' hab hc
     (show (0:ℝ) ∈ Set.Icc (halaszLogSlope u v b) (halaszLogSlope u v a) by

@@ -26,7 +26,7 @@ theorem mrt_dyadic_prefix_bound (f : ℕ → ℝ) (X W : ℕ) (H ε : ℝ)
       (∑ n ∈ range m, f n) ≤ 2*ε*m*H+2*W*H := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro hmX
       by_cases hm : m < 2*W
       · have hmR : (m:ℝ) ≤ 2*W := by exact_mod_cast (show m ≤ 2*W by omega)

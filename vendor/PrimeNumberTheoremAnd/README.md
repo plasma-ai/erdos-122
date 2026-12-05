@@ -34,7 +34,7 @@ OpenAI port in `vendor/OAI/`.
 ## Changes
 
 The upstream source pins Lean `v4.34.0`, and this project pins Lean and
-Mathlib `v4.35.0-rc4`. All 14 modules use the module system: in each, the
+Mathlib `v4.36.0`. All 14 modules use the module system: in each, the
 first keyword is `module`, imports use `public import`, and the definitions are
 exposed with `@[expose] public section`. `Auxiliary` keeps Michael Stoll's
 copyright header from upstream `PrimeNumberTheoremAnd/Auxiliary.lean`, which
@@ -52,9 +52,12 @@ The port makes these further changes to the patch modules:
   `Mathlib.Algebra.Order.Star.Real`, and
   `Mathlib.Analysis.CStarAlgebra.Classes`. Its indicator-integrability
   rewrite supplies `measurableSet_Ici.nullMeasurableSet` to
-  `integrableOn_indicator_iff`.
+  `integrableOn_indicator_iff` and `.rfl` to `ae_eq_set_inter`.
+  `tsum_primes_eq_tsum_ite` applies `tsum_subtype` to the set
+  `{p | p.Prime}` and ends after `simp`.
 - `MellinCalculus` passes `Smeas.nullMeasurableSet` to
-  `Integrable.piecewise`.
+  `Integrable.piecewise` and `SsubT.eventuallySubset` to
+  `Measure.restrict_mono'`.
 - `ResidueCalcOnRectangles` replaces its single call to the retired
   `additive_combination` tactic with
   `linear_combination (norm := module)` on the same hypotheses.
@@ -62,7 +65,8 @@ The port makes these further changes to the patch modules:
   `Mathlib.Tactic.Module`, which replace the dependency on
   `Erdos970.Tactic.AdditiveCombination`.
 - `ZetaBounds` directly imports `Mathlib.Analysis.PSeriesComplex` and
-  qualifies both uses of `Complex.summable_one_div_nat_cpow`.
+  qualifies both uses of `Complex.summable_one_div_nat_cpow`. Its
+  `isOpen_aux` first rewrites with `Set.ofPred_and`.
 
 The port places `MediumPNT` at `PrimeNumberTheoremAnd/Erdos970/MediumPNT.lean`,
 beside the patch modules it imports in place of their upstream counterparts,
@@ -73,6 +77,7 @@ namespace. It omits the blueprint annotations, the medium-strength corollary
 other declaration uses. It qualifies `MeasureTheory`, adapts two interval
 rewrites, and adds the private lemma `logDerivZetaHolomorphicSmallT`, which
 restricts the existing small-height holomorphy rectangle to a positive left
-endpoint.
+endpoint. It obtains the positivity of `ε` near zero from `tendsto_id` and
+passes `Ioo_subset_Ioi_self.eventuallySubset` to `setIntegral_mono_set`.
 
 No `sorry`, `axiom`, or heartbeat option was added.

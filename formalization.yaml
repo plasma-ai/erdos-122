@@ -252,7 +252,7 @@ related_formalizations:
       OpenAI's Lean formalization of the MRT short exponential-sum estimates,
       licensed under Apache-2.0. The 792 OAI modules in the import closure of
       MRTInputsTheorem are vendored under vendor/OAI from this revision and
-      ported to Lean v4.35.0-rc4. Six modules import the analytic proofs
+      ported to Lean v4.36.0. Six modules import the analytic proofs
       in Erdos122/Analytic. The dependency README gives the inventory and
       records the edits.
   - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0"
@@ -266,7 +266,7 @@ related_formalizations:
       PrimeNumberTheoremAnd/MediumPNT.lean at the same upstream revision to
       PrimeNumberTheoremAnd/Erdos970/MediumPNT.lean and supplies the
       conditional contour theorem GenStrengthPNT. All fourteen are ported to
-      Lean v4.35.0-rc4. The dependency README gives the inventory and
+      Lean v4.36.0. The dependency README gives the inventory and
       records the edits.
   - id: "https://github.com/math-inc/strongpnt/tree/2f5835c322314f55f1026ec2f139d704b7c45c69"
     relationship: "other"
@@ -406,7 +406,7 @@ review:
     against the problem and confirmed that they formalize the claimed
     result. The mathematical arguments are given in blueprint/proof.md. The
     full development, including the vendored libraries, builds on Lean
-    v4.35.0-rc4. Its only sorry warnings are the eight deliberate ones in
+    v4.36.0. Its only sorry warnings are the eight deliberate ones in
     Challenge.lean. The eight theorems in Solution depend only on propext,
     Classical.choice and Quot.sound. Comparator, from the toolchain's lake
     comparator, accepts all eight theorems against Challenge.lean in its

@@ -180,10 +180,10 @@ section
 
 namespace ErdosCriticalGeometry
 
-def criticalPoints (Q : MV ℂ) : Set (ℂ × ℂ) :=
+noncomputable def criticalPoints (Q : MV ℂ) : Set (ℂ × ℂ) :=
   intersectionPoints Q (MvPolynomial.pderiv 0 Q) ∪ intersectionPoints Q (MvPolynomial.pderiv 1 Q)
 
-def criticalAbscissae (Q : MV ℂ) : Set ℂ := Prod.fst '' criticalPoints Q
+noncomputable def criticalAbscissae (Q : MV ℂ) : Set ℂ := Prod.fst '' criticalPoints Q
 
 theorem mem_criticalPoints (Q : MV ℂ) (p : ℂ × ℂ) : p ∈ criticalPoints Q ↔
     MvPolynomial.eval ![p.1,p.2] Q = 0 ∧
@@ -309,9 +309,9 @@ theorem inflection_alternative (Q : MV ℂ) (hQ : Irreducible Q) (hdeg : 1 < Q.t
   · exact Or.inl h
   · exact Or.inr (inflection_intersection_bounds Q hQ hdeg h)
 
-def exceptionalPoints (Q : MV ℂ) : Set (ℂ × ℂ) := criticalPoints Q ∪ intersectionPoints Q (inflection Q)
+noncomputable def exceptionalPoints (Q : MV ℂ) : Set (ℂ × ℂ) := criticalPoints Q ∪ intersectionPoints Q (inflection Q)
 
-def exceptionalAbscissae (Q : MV ℂ) : Set ℂ := Prod.fst '' exceptionalPoints Q
+noncomputable def exceptionalAbscissae (Q : MV ℂ) : Set ℂ := Prod.fst '' exceptionalPoints Q
 
 theorem exceptional_points_bound (Q : MV ℂ) (hQ : Irreducible Q)
     (hdeg : 1 < Q.totalDegree) (hnd : ¬Q ∣ inflection Q) :

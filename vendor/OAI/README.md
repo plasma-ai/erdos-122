@@ -30,7 +30,7 @@ in `vendor/PrimeNumberTheoremAnd/`.
 ## Changes
 
 Upstream pins Lean `v4.34.1`. This project pins Lean and Mathlib
-`v4.35.0-rc4`.
+`v4.36.0`.
 
 All 792 modules use the module system: each begins with `module`, imports with
 `public import`, and opens an `@[expose] public section` after the imports.
@@ -41,7 +41,7 @@ Twenty modules, five under `EgyptianFractions/` and fifteen under
 `backward.privateInPublic` and disables its migration warning, so that exposed
 definitions can still refer to upstream's private helpers.
 
-The port changes these proofs for Lean and Mathlib `v4.35.0-rc4`:
+The port changes these proofs for Lean and Mathlib `v4.36.0`:
 
 - `Halasz/HalaszCircleWindow` passes
   `measurableSet_closedBall.nullMeasurableSet`, and `Halasz/HalaszTorusWindow`
@@ -53,6 +53,17 @@ The port changes these proofs for Lean and Mathlib `v4.35.0-rc4`:
   splitting on membership in `Nat.smoothNumbers N`.
 - `Jacobsthal/Sieve/EulerProductRatio` raises the heartbeat limit to
   400,000 for `int_mem_primeResidueSet`.
+- `Halasz/HalaszPrimePowerCongruences`, `Halasz/HalaszPrimePowerSums`,
+  `Halasz/HalaszVinogradovDiagonal` and `ShortIntervals/MRTDyadicPrefix` name
+  the case of `Nat.strong_induction_on` `ind`.
+- `Jacobsthal/Estimates/RealCriticalPoints` marks `criticalPoints`,
+  `criticalAbscissae`, `exceptionalPoints` and `exceptionalAbscissae`
+  noncomputable, and `Jacobsthal/Probability/RealExceptionalMarks` marks
+  `realExceptionalAbscissae` noncomputable.
+- `ShortIntervals/MRTCharacterHarmonic` passes the exponent `-1` to
+  `DifferentiableAt.ofReal_cpow_const` and `Complex.deriv_ofReal_cpow_const`.
+- `Halasz/HalaszStationaryPhase` states the type of the membership hypothesis
+  in its nonvanishing proof for `halaszLogSlope`.
 
 Six modules import the proofs in `Erdos122/Analytic/` in place of StrongPNT:
 

@@ -309,8 +309,9 @@ theorem card_tauIntegerOverloadStarts_le_volume (C X : ℕ) :
     have hmono : hits tau u (tauWidth X) ≤ hits tau x (tauWidth X) :=
       hits_int_le_hits_real (fun n => n.divisors.card) hxu.1.le hxu.2
     exact ⟨⟨(Nat.cast_le.mpr hl).trans hxu.1.le, hxu.2.trans_le hupper⟩, hover.trans_le hmono⟩
+  have hblock : tauOverloadStarts C X ⊆ Set.Ico (X : ℝ) (2 * (X : ℝ)) := fun _ hx => hx.1
   have hfinite : volume (tauOverloadStarts C X) ≠ ∞ :=
-    ne_of_lt ((measure_mono (fun _ hx => hx.1)).trans_lt
+    ne_of_lt ((measure_mono hblock).trans_lt
       (by rw [Real.volume_Ico]; exact ENNReal.ofReal_lt_top))
   simpa [hvol, s] using ENNReal.toReal_mono hfinite (measure_mono hsub)
 
