@@ -20,12 +20,10 @@ project:
     cluster. The criterion is new to our knowledge. The catalog's wording
     without F(x) → ∞ is not addressed.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.NT"]
