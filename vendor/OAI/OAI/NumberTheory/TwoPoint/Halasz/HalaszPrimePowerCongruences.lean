@@ -23,7 +23,7 @@ theorem halasz_power_sums_of_polynomial_sums {R : Type*} [CommRing R] {k : ℕ}
     ∀ j : ℕ, 1≤j → j≤k → ∑ i, x i^j=∑ i, y i^j := by
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     intro hj hjk
     let l : Fin k := ⟨j-1,by omega⟩
     let Q := P l

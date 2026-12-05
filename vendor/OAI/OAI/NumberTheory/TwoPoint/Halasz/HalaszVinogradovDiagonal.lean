@@ -26,7 +26,7 @@ theorem halasz_vinogradov_esymm {s : ℕ} (x y : Fin s → ℚ)
       eval x (esymm (Fin s) ℚ k) = eval y (esymm (Fin s) ℚ k) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro hks
     by_cases hk : k=0
     · subst k

@@ -16,7 +16,7 @@ open Set
 namespace ErdosAlgebraicCurve
 open ErdosCriticalGeometry ErdosImplicitCurvature ErdosDivisibleInflection
 
-def realExceptionalAbscissae (Q : MV ℝ) : Set ℝ :=
+noncomputable def realExceptionalAbscissae (Q : MV ℝ) : Set ℝ :=
   Complex.ofReal ⁻¹' exceptionalAbscissae (complexify Q)
 
 theorem mem_realExceptionalAbscissae (Q : MV ℝ) (x y : ℝ) (hzero : peval Q x y = 0)

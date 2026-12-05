@@ -23,7 +23,7 @@ lemma halasz_unit_power_sums_esymm {R : Type*} [CommRing R] {s : ℕ}
     ∀ k : ℕ, k≤s → eval x (esymm (Fin s) R k)=eval y (esymm (Fin s) R k) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro hks
     by_cases hk : k=0
     · subst k
