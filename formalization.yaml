@@ -17,8 +17,9 @@ project:
     Euler's totient φ, the divisor sum σ₁ and the divisor count τ fail to
     cluster. Clustering functions can grow arbitrarily slowly, and
     nondecreasing divergent positive integer-valued functions fail to
-    cluster. The criterion is new to our knowledge. The catalog's wording
-    without F(x) → ∞ is not addressed.
+    cluster. The criterion is new to our knowledge. Which other functions
+    cluster is not determined. The catalog's wording without F(x) → ∞ is
+    not addressed.
   authors:
     - "Plasma AI"
   license: "Apache-2.0"
@@ -299,9 +300,10 @@ status:
     Ω, Euler's totient φ, the divisor sum σ₁ and the divisor count τ; the
     slow-growth clustering construction (exists_clustering_below); and
     non-clustering for nondecreasing divergent positive integer-valued
-    functions (monotone_not_clustering). They do not address the catalog's
-    wording without F(x) → ∞, widths required to be monotone, or the
-    existence of the intervals that Erdős reported for τ and ω.
+    functions (monotone_not_clustering). They do not determine which other
+    functions cluster. They do not address the catalog's wording without
+    F(x) → ∞, widths required to be monotone, or whether the intervals
+    Erdős reported for τ and ω exist.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
